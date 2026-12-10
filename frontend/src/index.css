@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --hc-primary: #4d2268;
+  --hc-secondary: #9b3b6b;
+  --hc-accent: #7b2f69;
+  --hc-bg-from: #f7eef9;
+  --hc-bg-to: #fbeff3;
+  --hc-card-bg: rgba(255, 255, 255, 0.84);
+  --hc-card-border: rgba(255, 255, 255, 0.78);
+  --hc-sidebar-bg: rgba(255, 255, 255, 0.88);
+  --hc-text-main: #0f172a;
+  --hc-text-muted: #64748b;
+}
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, var(--hc-bg-from) 0%, var(--hc-bg-to) 100%);
+    color: var(--hc-text-main);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+}
+
+.hercycle-card {
+  background-color: var(--hc-card-bg);
+  border: 1px solid var(--hc-card-border);
+  @apply backdrop-blur-lg rounded-2xl shadow-soft transition-all duration-200;
+}
+
+.hercycle-card-hover {
+  @apply hercycle-card hover:shadow-md hover:-translate-y-0.5;
+}
+
+.hercycle-sidebar {
+  background-color: var(--hc-sidebar-bg);
+  border-right: 1px solid var(--hc-card-border);
+}
+
+.hercycle-gradient {
+  background: linear-gradient(135deg, var(--hc-primary) 0%, var(--hc-accent) 52%, var(--hc-secondary) 100%);
+}
+
+.hercycle-soft-gradient {
+  background: linear-gradient(135deg, var(--hc-bg-from) 0%, var(--hc-bg-to) 100%);
+}
+
+.hercycle-input {
+  @apply w-full px-3.5 py-2.5 rounded-xl border border-lavender-200 bg-white/90 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-lavender-500/40 focus:border-lavender-500 transition;
+}
+
+.hercycle-btn-primary {
+  @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl hercycle-gradient text-white font-semibold text-sm shadow-glow hover:opacity-95 active:scale-[0.99] transition disabled:opacity-60;
+}
+
+.hercycle-btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/85 border border-lavender-200 text-lavender-900 font-semibold text-sm hover:bg-white active:scale-[0.99] transition;
+}
+
+/* Dark tone mode adjustments when toneLevel >= 55 */
+.hc-dark .hercycle-card h1,
+.hc-dark .hercycle-card h2,
+.hc-dark .hercycle-card h3,
+.hc-dark .hercycle-card p,
+.hc-dark .hercycle-card span,
+.hc-dark .hercycle-card label,
+.hc-dark .hercycle-card td,
+.hc-dark .hercycle-card th {
+  color: #f1f5f9;
+}
+
+.hc-dark .hercycle-card .text-slate-500,
+.hc-dark .hercycle-card .text-slate-400 {
+  color: #cbd5e1 !important;
+}
+
+.hc-dark .hercycle-soft-gradient,
+.hc-dark .hercycle-soft-gradient * {
+  color: #1e1b4b !important;
+}
+
+.hc-dark .hercycle-input {
+  background-color: rgba(30, 25, 48, 0.85);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #f8fafc;
+}
+
+.hc-dark .hercycle-sidebar h1,
+.hc-dark .hercycle-sidebar span:not(.text-white) {
+  color: #e2e8f0;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(145, 85, 253, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(145, 85, 253, 0.45);
+}
