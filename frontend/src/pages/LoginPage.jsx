@@ -190,7 +190,7 @@ export default function LoginPage() {
             <div id="google-signin-btn" className="flex justify-center mb-5" />
           ) : (
             <a
-              href={`http://${window.location.hostname}:8080/oauth2/authorization/google`}
+              href={`${import.meta.env.VITE_API_BASE_URL ? import.meta.env.VITE_API_BASE_URL.replace(/\/api$/, '') : `http://${window.location.hostname}:8080`}/oauth2/authorization/google`}
               className="w-full flex items-center justify-center gap-3 py-3 px-4 rounded-xl border border-[#e5d4eb] bg-white hover:bg-[#faf4fc] text-slate-800 text-sm font-bold transition shadow-xs mb-5"
             >
               <svg className="w-4 h-4" viewBox="0 0 24 24">

@@ -1,0 +1,8 @@
+{
+  "appId": "com.hercycle.app",
+  "appName": "HerCycle",
+  "webDir": "dist",
+  "server": {
+    "url": "https://hercycle.65.0.139.241.sslip.io"
+  }
+}
