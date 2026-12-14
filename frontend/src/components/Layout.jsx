@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import SmartCareNotifications from './SmartCareNotifications';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
@@ -240,31 +241,34 @@ export default function Layout() {
             {currentNav.label}
           </div>
 
-          <NavLink
-            to="/profile"
-            className="hercycle-card px-3.5 py-2 flex items-center gap-3 hover:shadow-md transition"
-            title="Open Profile & Settings"
-          >
-            {user?.avatarUrl ? (
-              <img
-                src={user.avatarUrl}
-                alt={user.fullName}
-                className="w-8 h-8 rounded-full object-cover ring-2 ring-lavender-200 shrink-0"
-              />
-            ) : (
-              <div className="w-8 h-8 rounded-full hercycle-gradient text-white font-bold flex items-center justify-center text-xs shrink-0">
-                {user?.fullName?.[0]?.toUpperCase() || 'U'}
+          <div className="flex items-center gap-3">
+            <SmartCareNotifications user={user} />
+            <NavLink
+              to="/profile"
+              className="hercycle-card px-3.5 py-2 flex items-center gap-3 hover:shadow-md transition"
+              title="Open Profile & Settings"
+            >
+              {user?.avatarUrl ? (
+                <img
+                  src={user.avatarUrl}
+                  alt={user.fullName}
+                  className="w-8 h-8 rounded-full object-cover ring-2 ring-lavender-200 shrink-0"
+                />
+              ) : (
+                <div className="w-8 h-8 rounded-full hercycle-gradient text-white font-bold flex items-center justify-center text-xs shrink-0">
+                  {user?.fullName?.[0]?.toUpperCase() || 'U'}
+                </div>
+              )}
+              <div className="min-w-0 text-left">
+                <p className="text-xs font-bold text-slate-900 leading-tight truncate max-w-[180px]">
+                  {user?.fullName}
+                </p>
+                <p className="text-[11px] text-slate-500 leading-tight truncate max-w-[180px]">
+                  {user?.email}
+                </p>
               </div>
-            )}
-            <div className="min-w-0 text-left">
-              <p className="text-xs font-bold text-slate-900 leading-tight truncate max-w-[180px]">
-                {user?.fullName}
-              </p>
-              <p className="text-[11px] text-slate-500 leading-tight truncate max-w-[180px]">
-                {user?.email}
-              </p>
-            </div>
-          </NavLink>
+            </NavLink>
+          </div>
         </header>
 
         <main className="flex-1 min-w-0 w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-5 lg:py-6">

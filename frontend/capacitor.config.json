@@ -3,6 +3,12 @@
   "appName": "HerCycle",
   "webDir": "dist",
   "server": {
-    "url": "https://hercycle.65.0.139.241.sslip.io"
+    "url": "https://hercycle.65.0.139.241.sslip.io",
+    "allowNavigation": [
+      "hercycle.65.0.139.241.sslip.io",
+      "accounts.google.com",
+      "*.google.com",
+      "*.googleusercontent.com"
+    ]
   }
 }
