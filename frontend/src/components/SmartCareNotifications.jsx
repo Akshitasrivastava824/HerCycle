@@ -206,10 +206,14 @@ export default function SmartCareNotifications({ user }) {
 
     const hasDuringPeriod = notifications.some((n) => n.type === 'period');
     const hasPrePeriod = notifications.some((n) => n.type === 'essentials');
+    const isNewUser = notifications.some((n) => n.type === 'info');
 
-    if (!hasDuringPeriod && !hasPrePeriod) return;
-
-    const intervalMs = hasDuringPeriod ? 60 * 60 * 1000 : 5 * 60 * 60 * 1000;
+    // Interval: 1h during period, 5h before 15 days, 12h for new/normal days
+    const intervalMs = hasDuringPeriod
+      ? 60 * 60 * 1000
+      : hasPrePeriod
+      ? 5 * 60 * 60 * 1000
+      : 12 * 60 * 60 * 1000;
 
     const pickMessage = () => {
       const careItemsText = (prefs?.items || ['pads', 'medicine'])
@@ -245,11 +249,43 @@ export default function SmartCareNotifications({ user }) {
         },
       ];
 
+      const newUserMessages = [
+        {
+          tag: 'Welcome to HerCycle 💜',
+          title: `Why are you waiting, ${firstName}? ✨`,
+          message: `Aa jao apna first period capture karne! Log your first date to unlock smart predictions & care tips.`,
+        },
+        {
+          tag: 'Get Started 🌸',
+          title: `Start your cycle journey, ${firstName}!`,
+          message: `Just 10 seconds to log your last period—HerCycle will take care of the rest!`,
+        },
+      ];
+
+      const normalDayMessages = [
+        {
+          tag: 'Daily Health Check-in 🌸',
+          title: `Hey ${firstName}, aapne aaj app use kiya? 💜`,
+          message: `Apne aaj ke symptoms aur mood toh bata dijiye, aur apni health track kijiye!`,
+        },
+        {
+          tag: 'Wellness Tip 💧',
+          title: `Stay hydrated & active, ${firstName}! ✨`,
+          message: `Log your daily energy or any mild symptoms in HerCycle to keep your health insights accurate.`,
+        },
+      ];
+
       if (hasDuringPeriod) {
         return duringMessages[Math.floor(Math.random() * duringMessages.length)];
       }
-      const preList = notifications.filter((n) => n.type !== 'period');
-      return preList[Math.floor(Math.random() * preList.length)] || notifications[0];
+      if (hasPrePeriod) {
+        const preList = notifications.filter((n) => n.type !== 'period');
+        return preList[Math.floor(Math.random() * preList.length)] || notifications[0];
+      }
+      if (isNewUser) {
+        return newUserMessages[Math.floor(Math.random() * newUserMessages.length)];
+      }
+      return normalDayMessages[Math.floor(Math.random() * normalDayMessages.length)];
     };
 
     // 1. Native Android Background Notifications (works even when app is closed)
